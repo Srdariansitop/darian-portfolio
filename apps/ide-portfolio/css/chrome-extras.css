@@ -1,0 +1,46 @@
+.appico img { width: 22px; height: 22px; object-fit: contain; display: block; }
+.appico { color: var(--accent); font: 700 12px var(--mono); display: grid; place-items: center; width: 26px; height: 26px; margin-right: 6px; }
+.lay { display: flex; gap: 2px; }
+.lay svg { width: 26px; height: 22px; padding: 3px 4px; fill: none; stroke: #8f96c8; stroke-width: 1.6; border-radius: 5px; }
+.lay svg:hover { background: var(--hover); stroke: var(--text); }
+.win { display: flex; margin-right: calc(-1 * max(10px, env(safe-area-inset-right, 0px))); }
+.win span { width: 44px; height: 36px; display: grid; place-items: center; color: #aeb3dd; }
+.win span:hover { background: var(--hover); color: #fff; }
+.win span.cls:hover { background: #c42b4b; }
+.win svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.tabbar { display: flex; min-width: 0; background: var(--side); border-bottom: 1px solid var(--line); }
+.tabbar .tabs { flex: 1; min-width: 0; border-bottom: 0; }
+.tact { display: flex; align-items: center; gap: 2px; padding: 0 8px; flex: none; }
+.tact svg { width: 24px; height: 24px; padding: 4px; fill: none; stroke: #8f96c8; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; border-radius: 5px; }
+.tact svg:hover { background: var(--hover); stroke: var(--text); }
+@media (max-width: 860px) {
+  .menu, .dots, .lay, .win, .appico, .tact { display: none; }
+  .hamb { display: grid; }
+  .titlebar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .cmd kbd { display: none; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .activity { display: none; }
+  .sidebar { position: absolute; inset: 0 auto 0 0; width: min(300px, 86vw); z-index: 30; transform: translateX(-100%); transition: transform .2s; box-shadow: 8px 0 30px rgba(0, 0, 0, 0.5); padding-left: env(safe-area-inset-left, 0px); }
+  .sidebar.show { transform: none; }
+  .status .hide-m { display: none; }
+  .tab .x { opacity: 1; }
+  .doc { padding: 18px 16px 28px; }
+  .fsec { padding: 26px 0 34px; min-height: 0; }
+  .hero-top { gap: 12px; margin-bottom: 16px; }
+  .avatar { width: 72px; height: 72px; font-size: 22px; }
+  .btns .btn { flex: 1 1 140px; justify-content: center; }
+  .code { font-size: 12px; }
+  .ln { gap: 10px; }
+  .clone { flex-wrap: wrap; }
+  .pal-bg { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 420px) { .seg button { padding: 2px 7px; } .cmd { padding: 0 8px; } }
+@supports (height: 100dvh) { #app { height: 100dvh; } }
+@media (prefers-reduced-motion: reduce) { .pill i, .caret { animation: none; } .doc { scroll-behavior: auto; } .sidebar { transition: none; } }
+
+/* Codicons (exact VS Code icons): filled glyphs, no stroke */
+.ab svg.cod { width: 26px; height: 26px; fill: currentColor; stroke: none; }
+.ab .av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #1b1440; background: conic-gradient(from 210deg, #ffd36b, #ff8fb8, #86e6ff, #ffd36b); }
+.avatar, .ab .av { overflow: hidden; }
+.avatar img, .ab .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar:has(img) { background: #0c1026; }

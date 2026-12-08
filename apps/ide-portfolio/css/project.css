@@ -1,0 +1,15 @@
+/* project file */
+.metric { margin: 18px 0 0; font-family: var(--mono); color: var(--accent); font-size: 13px; }
+.clone { margin: 20px 0 0; display: flex; align-items: center; gap: 10px; background: #070a1c; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-family: var(--mono); font-size: 12px; color: #c5c9ea; max-width: 100%; }
+.clone code { overflow-wrap: anywhere; min-width: 0; flex: 1; }
+.clone .pr { color: var(--green); }
+.clone button { flex: none; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 2px 8px; font-size: 11px; }
+.clone button:hover { color: #fff; border-color: var(--accent); }
+.list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.list li { font-size: 14.5px; color: #cfd2ee; padding-left: 18px; position: relative; }
+.list li::before { content: ">"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+.list b { color: #fff; }
+.welcome { display: grid; place-items: center; height: 100%; text-align: center; color: var(--muted); padding: 24px; }
+.welcome .logo { font-family: var(--mono); font-size: 56px; color: #20275a; font-weight: 700; margin-bottom: 10px; }
+.welcome kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: #c5c9ea; }
+

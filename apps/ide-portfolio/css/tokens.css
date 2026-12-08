@@ -1,0 +1,30 @@
+/* Concept: the portfolio is an editor window. Every section is a file in the explorer, opens in a tab, and the
+   content is rendered the way that file type would look (markdown, json, yaml, ts). Single deliberate dark look. */
+:root {
+  --bg: #0c1026;        /* editor */
+  --side: #0a0e22;      /* sidebar, tabs */
+  --bar: #070a1c;       /* title, activity, status */
+  --line: #1a2048;
+  --text: #d7d9f2;
+  --muted: #7f86b8;
+  --accent: #ffd36b;
+  --aqua: #86e6ff;
+  --rose: #ff8fb8;
+  --green: #7ee0a4;
+  --violet: #b9a2ff;
+  --hover: rgba(255, 255, 255, 0.05);
+  --sel: rgba(255, 211, 107, 0.12);
+  --ui: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--bar); color: var(--text); font-family: var(--ui); font-size: 13px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+a { color: var(--aqua); }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+svg { display: block; }
+
+#app { height: 100%; display: grid; grid-template-rows: 36px minmax(0, 1fr) 24px; }
+

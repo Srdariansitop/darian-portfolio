@@ -1,0 +1,732 @@
+<title>Darian Santamarina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Concept: a fairy-tale night. A fixed WebGL sky (castle, stars, fireworks) with the camera flying up as the page scrolls;
+   the content sits on frosted glass panels floating in front of it. Single deliberate dark look. */
+:root {
+  --night: #060a28;
+  --deep: #0e1450;
+  --violet: #32256f;
+  --gold: #ffd36b;
+  --rose: #ff8fb8;
+  --aqua: #86e6ff;
+  --ink: #f6f3ff;
+  --muted: #bdb9e9;
+  --glass: rgba(12, 16, 66, 0.58);
+  --line: rgba(255, 211, 107, 0.28);
+  --font-display: 'Cinzel Decorative', Georgia, 'Times New Roman', serif;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; border-radius: 6px; }
+
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+/* header */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-bottom: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: linear-gradient(to bottom, rgba(6, 10, 40, 0.88), rgba(6, 10, 40, 0));
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.06em; }
+.brand .mark { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--gold); background: rgba(12, 16, 66, 0.6); font-size: 0.8rem; }
+.brand span.name { font-size: 0.95rem; }
+nav.links { display: flex; gap: 22px; font-size: 0.92rem; font-weight: 600; }
+nav.links a { text-decoration: none; color: var(--muted); padding: 4px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+nav.links a:hover { color: var(--gold); border-color: var(--gold); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: rgba(12, 16, 66, 0.6); }
+.lang button { font: inherit; font-size: 0.8rem; font-weight: 800; letter-spacing: .06em; border: 0; background: transparent; color: var(--muted); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--gold); color: #1b1440; }
+
+/* layout */
+main { position: relative; z-index: 1; }
+.wrap { width: min(1100px, 100%); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { position: relative; padding-block: clamp(56px, 9vw, 110px); }
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+  box-shadow: 0 24px 60px rgba(2, 4, 30, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 12px; }
+h2 { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.15; margin: 0 0 clamp(20px, 3vw, 32px); text-wrap: balance; text-shadow: 0 0 26px rgba(255, 211, 107, 0.25); }
+p { margin: 0 0 1em; }
+.muted { color: var(--muted); }
+
+/* hero */
+.hero { min-height: 88vh; min-height: 88svh; display: flex; align-items: center; padding-top: 96px; padding-bottom: 56px; }
+.hero-in { max-width: 600px; }
+h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.3rem, 6.4vw, 4.6rem); line-height: 1.04; letter-spacing: 0.02em; margin: 0 0 20px; text-shadow: 0 0 34px rgba(255, 211, 107, 0.5), 0 2px 0 rgba(0, 0, 0, 0.3); text-wrap: balance; }
+.lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: #e6e2ff; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 24px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; border: 1px solid var(--gold); transition: transform .2s, box-shadow .2s, background .2s; }
+.btn.primary { background: var(--gold); color: #1b1440; box-shadow: 0 0 0 0 rgba(255, 211, 107, 0.5), 0 10px 30px rgba(255, 211, 107, 0.25); }
+.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(255, 211, 107, 0.15), 0 14px 36px rgba(255, 211, 107, 0.35); }
+.btn.ghost { background: rgba(12, 16, 66, 0.5); color: var(--gold); }
+.btn.ghost:hover { background: rgba(255, 211, 107, 0.12); transform: translateY(-2px); }
+.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.facts li { font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; background: rgba(12, 16, 66, 0.55); border: 1px solid rgba(134, 230, 255, 0.28); color: var(--aqua); font-weight: 600; }
+.hint { margin-top: 22px; font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+
+/* about */
+.about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: stretch; }
+.about-grid .glass { padding: clamp(22px, 3vw, 34px); }
+.about-grid h3, .exp h3 { font-size: 1.1rem; margin: 0 0 6px; font-weight: 800; }
+.kv { margin: 0 0 18px; }
+.kv:last-child { margin-bottom: 0; }
+.kv small { display: block; color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; margin-bottom: 4px; }
+
+/* experience */
+.exp { padding: clamp(22px, 3vw, 36px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
+.exp ul { margin: 12px 0 0; padding-left: 1.1em; color: #e6e2ff; }
+.exp li { margin-bottom: 6px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.stat { padding: 18px 16px; border-radius: 16px; background: rgba(255, 211, 107, 0.08); border: 1px solid var(--line); text-align: center; }
+.stat b { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 3.6vw, 2.2rem); color: var(--gold); line-height: 1.1; }
+.stat span { font-size: 0.82rem; color: var(--muted); }
+
+/* projects */
+.grid { display: grid; grid-template-columns: 1fr; gap: 22px; perspective: 1400px; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.proj {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%;
+  position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  padding: 24px 22px 22px;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .18s ease-out, box-shadow .25s, border-color .25s;
+  will-change: transform;
+}
+.proj::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(255, 236, 190, 0.22), transparent 55%); }
+.proj.hot { border-color: rgba(255, 211, 107, 0.6); box-shadow: 0 30px 70px rgba(2, 4, 30, 0.6), 0 0 40px rgba(255, 211, 107, 0.12); }
+.proj.hot::after { opacity: 1; }
+.proj h3 { font-size: 1.18rem; line-height: 1.25; margin: 0; font-weight: 800; }
+.proj .tag { color: var(--rose); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.proj p { color: #dcd8fa; font-size: 0.95rem; margin: 0; }
+.proj .metric { color: var(--gold); font-weight: 800; font-size: 0.9rem; margin-top: auto; padding-top: 6px; }
+.proj a.repo { align-self: flex-start; font-weight: 800; font-size: 0.9rem; color: var(--aqua); text-decoration: none; border-bottom: 1px solid rgba(134, 230, 255, 0.4); padding-bottom: 1px; }
+.proj a.repo:hover { color: #fff; border-color: #fff; }
+.proj.wide { grid-column: 1 / -1; }
+@media (min-width: 640px) { .proj.wide { grid-column: span 2; } }
+.proj.feat { grid-column: 1 / -1; padding: clamp(24px, 3vw, 36px); border-color: rgba(255, 211, 107, 0.5); background: linear-gradient(135deg, rgba(50, 37, 111, 0.65), rgba(12, 16, 66, 0.6)); }
+.proj.feat h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2rem); }
+.proj.feat p { font-size: 1.02rem; max-width: 46em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.chips li { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(134, 230, 255, 0.35); color: var(--aqua); background: rgba(134, 230, 255, 0.06); }
+.more { margin-top: 36px; padding: clamp(20px, 3vw, 30px); }
+.more h3 { margin: 0 0 14px; font-size: 1rem; font-weight: 800; color: var(--gold); letter-spacing: .08em; text-transform: uppercase; }
+.more ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 24px; }
+.more li { font-size: 0.92rem; color: #dcd8fa; min-width: 0; }
+.more li a { font-weight: 800; color: var(--ink); text-decoration-color: rgba(255, 211, 107, 0.6); text-underline-offset: 3px; }
+.more li b { font-weight: 800; color: var(--ink); }
+
+/* skills */
+.skills { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; }
+.groups { padding: clamp(22px, 3vw, 34px); display: grid; gap: 18px; }
+.group h3 { margin: 0 0 8px; font-size: 0.78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+.sphere-box { display: grid; place-items: center; min-width: 0; }
+.sphere { position: relative; width: min(86vw, 380px); aspect-ratio: 1; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sphere::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 211, 107, 0.12), rgba(134, 230, 255, 0.05) 55%, transparent 72%); }
+.sw { position: absolute; left: 50%; top: 50%; white-space: nowrap; font-weight: 800; font-size: 0.95rem; color: var(--ink); text-shadow: 0 0 12px rgba(255, 211, 107, 0.6); will-change: transform, opacity; }
+
+/* contact */
+.contact { padding: clamp(28px, 4vw, 52px); text-align: center; }
+.contact h2 { margin-bottom: 14px; }
+.mail { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 22px 0 8px; }
+.mail code { font-family: var(--font-body); font-weight: 800; font-size: clamp(1.05rem, 3.4vw, 1.5rem); color: var(--gold); user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
+.links-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+footer { position: relative; z-index: 1; padding: 26px 0 calc(34px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+@media (max-width: 860px) {
+  nav.links { display: none; }
+  .about-grid, .exp, .skills { grid-template-columns: 1fr; }
+  .hero { align-items: flex-end; }
+  .hero-in { padding: 20px 18px 6px; border-radius: 22px; background: linear-gradient(to top, rgba(6, 10, 40, 0.82), rgba(6, 10, 40, 0.45)); }
+  .brand span.name { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .proj, .btn { transition: none; }
+}
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Darian Santamarina">
+    <span class="mark">DS</span><span class="name">Darian Santamarina</span>
+  </a>
+  <nav class="links" id="nav" aria-label="Principal"></nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap"><div class="hero-in" id="hero"></div></div>
+  </section>
+  <section id="about"><div class="wrap" id="aboutBox"></div></section>
+  <section id="work"><div class="wrap" id="workBox"></div></section>
+  <section id="projects"><div class="wrap" id="projBox"></div></section>
+  <section id="skills"><div class="wrap" id="skillBox"></div></section>
+  <section id="contact"><div class="wrap" id="contactBox"></div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* ---------- content (ES / EN) ---------- */
+var STAR = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z" fill="currentColor"/></svg>';
+var EMAIL = 'dariansantamarina@gmail.com';
+var LINKEDIN = 'https://www.linkedin.com/in/dari%C3%A1n-santamarina-040758385';
+var GITHUB = 'https://github.com/Srdariansitop';
+var GH = GITHUB + '/';
+
+var T = {
+  es: {
+    nav: [['about', 'Sobre mí'], ['work', 'Experiencia'], ['projects', 'Proyectos'], ['skills', 'Skills'], ['contact', 'Contacto']],
+    eyebrow: 'Desarrollador backend · Universidad de La Habana',
+    lead: 'Construyo servicios backend, sistemas de búsqueda con IA y simulaciones con base matemática.',
+    cta1: 'Ver proyectos', cta2: 'Hablemos',
+    facts: ['Último año de Cibernética', '1.400 usuarios en 3 meses', 'NestJS · Kafka · Django · FastAPI'],
+    hint: 'Toca el cielo para lanzar fuegos artificiales',
+    aboutT: 'Sobre mí', aboutEy: 'Quién soy',
+    about: 'Estudiante de último año de Ciencias de la Computación (Cibernética), enfocado en backend y sistemas. Construyo servicios con NestJS, PostgreSQL, MongoDB, Kafka y Docker, y aplico matemática (optimización, estadística, simulación) a sistemas de búsqueda, IA y redes.',
+    aboutB: 'Me gusta entender un sistema por dentro: desde las reglas de un firewall hasta el modelo de colas que explica por qué se congestiona.',
+    studies: 'Formación', degree: 'Licenciatura en Ciencias de la Computación (Cibernética)', uni: 'Universidad de La Habana · 2023 a la actualidad (4.º año, último)',
+    strong: 'Mayor fortaleza', strongV: 'Álgebra lineal, análisis matemático, modelos de optimización, estadística, estructuras de datos y redes.',
+    workEy: 'Experiencia', workT: 'Donde he trabajado',
+    role: 'Cofundador y desarrollador', site: 'BuscoPincha · sitio web cubano de empleo', stack: ['Django', 'Next.js'],
+    workB: ['Desarrollé el sitio en equipo con Django y Next.js.', 'Lo llevamos de cero a una comunidad activa en solo tres meses.'],
+    s1: ['1.400', 'usuarios en 3 meses'], s2: ['18.000', 'seguidores en Instagram'],
+    projEy: 'Proyectos', projT: 'Lo que he construido',
+    repo: 'Ver repositorio', metricsLabel: '',
+    moreT: 'Más proyectos',
+    skillEy: 'Skills', skillT: 'Mi caja de herramientas',
+    contEy: 'Contacto', contT: 'Hablemos',
+    contP: 'Si tienes un proyecto o una oportunidad, escríbeme.',
+    copy: 'Copiar correo', copied: 'Copiado',
+    foot: 'La Habana, Cuba · © 2026 Darian Santamarina'
+  },
+  en: {
+    nav: [['about', 'About'], ['work', 'Experience'], ['projects', 'Projects'], ['skills', 'Skills'], ['contact', 'Contact']],
+    eyebrow: 'Backend developer · University of Havana',
+    lead: 'I build backend services, AI-powered search systems and math-based simulations.',
+    cta1: 'See projects', cta2: 'Get in touch',
+    facts: ['Final year, Cybernetics', '1,400 users in 3 months', 'NestJS · Kafka · Django · FastAPI'],
+    hint: 'Tap the sky to launch fireworks',
+    aboutT: 'About me', aboutEy: 'Who I am',
+    about: 'Final-year Computer Science (Cybernetics) student focused on backend and systems. I build services with NestJS, PostgreSQL, MongoDB, Kafka and Docker, and apply mathematics (optimization, statistics, simulation) to search, AI and networking systems.',
+    aboutB: 'I like understanding a system from the inside: from the rules of a firewall to the queueing model that explains why it clogs.',
+    studies: 'Education', degree: 'BSc in Computer Science (Cybernetics)', uni: 'University of Havana · 2023 to present (4th year, final)',
+    strong: 'Strongest areas', strongV: 'Linear algebra, mathematical analysis, optimization models, statistics, data structures and networking.',
+    workEy: 'Experience', workT: 'Where I have worked',
+    role: 'Co-founder and developer', site: 'BuscoPincha · Cuban job-search website', stack: ['Django', 'Next.js'],
+    workB: ['Built the site as part of a team using Django and Next.js.', 'We took it from zero to an active community in just three months.'],
+    s1: ['1,400', 'users in 3 months'], s2: ['18,000', 'Instagram followers'],
+    projEy: 'Projects', projT: 'What I have built',
+    repo: 'View repository',
+    moreT: 'More projects',
+    skillEy: 'Skills', skillT: 'My toolbox',
+    contEy: 'Contact', contT: "Let's talk",
+    contP: 'If you have a project or an opportunity, write to me.',
+    copy: 'Copy email', copied: 'Copied',
+    foot: 'Havana, Cuba · © 2026 Darian Santamarina'
+  }
+};
+
+var PROJECTS = [
+  { feat: true, url: GH + 'ai-job-search-cuba', stack: ['Python', 'Bun', 'LaTeX', 'Notion MCP', 'GitHub Actions'],
+    name: { es: 'AI Job Search Cuba', en: 'AI Job Search Cuba' },
+    tag: { es: 'Adaptación de código abierto', en: 'Open-source adaptation' },
+    desc: { es: 'Adapté un agente de búsqueda de empleo con IA (fork de Affan-p/ai-job-search) al mercado cubano y al remoto internacional. Hace scraping, evalúa compatibilidad, rankea ofertas, genera CV y carta en PDF con verificación ATS, prepara entrevistas y da seguimiento.',
+            en: 'I adapted an AI job-search agent (fork of Affan-p/ai-job-search) to the Cuban market and international remote work. It scrapes, scores fit, ranks offers, generates a PDF CV and cover letter with ATS verification, prepares interviews and tracks applications.' },
+    metric: { es: '5 fuentes: BuscoPincha, CuCoders, Himalayas, LinkedIn, freehire · 3 comandos principales y 10 adicionales', en: '5 sources: BuscoPincha, CuCoders, Himalayas, LinkedIn, freehire · 3 main commands and 10 more' } },
+  { url: GH + 'Wells-Fargo-Tecopos', stack: ['NestJS', 'Kafka', 'PostgreSQL', 'Docker'],
+    name: { es: 'Plataforma financiera de microservicios', en: 'Financial microservices platform' },
+    tag: { es: 'Backend', en: 'Backend' },
+    desc: { es: 'API Gateway con rate limiting, servicio SSO con JWT, Bcrypt y roles, y un servicio financiero que emite eventos a Kafka. Base de datos en Neon y despliegue en Railway.',
+            en: 'API Gateway with rate limiting, an SSO service with JWT, Bcrypt and roles, and a finance service that emits Kafka events. Neon database, deployed on Railway.' },
+    metric: { es: '3 microservicios · 8 endpoints · 5 tipos de operación', en: '3 microservices · 8 endpoints · 5 operation types' } },
+  { url: GH + 'News-SRI', stack: ['Python', 'FAISS', 'FastAPI', 'Docker'],
+    name: { es: 'NewsIR', en: 'NewsIR' },
+    tag: { es: 'Búsqueda e IA', en: 'Search and AI' },
+    desc: { es: 'Buscador de noticias con crawler, índice BM25, embeddings con FAISS, recuperación híbrida y respuestas con RAG usando Groq. API con FastAPI e interfaz web.',
+            en: 'News search engine with a crawler, BM25 index, FAISS embeddings, hybrid retrieval and RAG answers using Groq. FastAPI backend and web interface.' },
+    metric: { es: '5 modos de búsqueda', en: '5 search modes' } },
+  { url: GH + 'Portal_Cautivo', stack: ['iptables', 'Python', 'TLS'],
+    name: { es: 'Portal cautivo en Linux', en: 'Linux captive portal' },
+    tag: { es: 'Redes y sistemas', en: 'Networking and systems' },
+    desc: { es: 'Control de acceso a una red inalámbrica: firewall con NAT, DNAT y conntrack, y servidor HTTP/HTTPS en Python con sesiones por IP y MAC que expiran.',
+            en: 'Access control for a wireless network: firewall with NAT, DNAT and conntrack, and an HTTP/HTTPS server in Python with IP and MAC sessions that expire.' },
+    metric: { es: '2 interfaces · 3 scripts de firewall', en: '2 interfaces · 3 firewall scripts' } },
+  { url: GH + 'med-priority-solver', stack: { es: ['Python', 'LLMs', 'Simulación'], en: ['Python', 'LLMs', 'Simulation'] },
+    name: { es: 'Medical Priority Solver', en: 'Medical Priority Solver' },
+    tag: { es: 'IA y simulación', en: 'AI and simulation' },
+    desc: { es: 'Prioriza pacientes de urgencias con recursos limitados: un LLM externo (Llama 3.3 70B) genera casos sintéticos y uno local (Qwen2.5-0.5B) los analiza, con scoring fisiológico y traslados entre hospitales.',
+            en: 'Prioritizes emergency patients under limited resources: an external LLM (Llama 3.3 70B) generates synthetic cases and a local one (Qwen2.5-0.5B) analyzes them, with physiological scoring and hospital transfers.' },
+    metric: { es: '2 LLMs · 3 modos de análisis', en: '2 LLMs · 3 analysis modes' } },
+  { wide: true, url: GH + 'Panama-Canal-Simulation', stack: ['Python', 'SimPy'],
+    name: { es: 'Simulación del Canal de Panamá', en: 'Panama Canal simulation' },
+    tag: { es: 'Matemática aplicada', en: 'Applied math' },
+    desc: { es: 'Simulación de eventos discretos de 5 diques en serie con arribos no homogéneos. El Dique 1 resulta el cuello de botella y acumula hasta 122 barcos.',
+            en: 'Discrete-event simulation of 5 locks in series with non-homogeneous arrivals. Lock 1 is the bottleneck and queues up to 122 ships.' },
+    metric: { es: '31 a 33 % de throughput', en: '31 to 33% throughput' } }
+];
+var MORE = [
+  { n: 'Parking API', url: GH + 'parking', es: 'NestJS, Prisma, PostgreSQL y MongoDB; JWT, 3 roles y pruebas e2e.', en: 'NestJS, Prisma, PostgreSQL and MongoDB; JWT, 3 roles and e2e tests.' },
+  { n: 'EDO-Project', url: GH + 'EDO-Project', es: 'Solver de EDO con Runge-Kutta 4 y campo de direcciones interactivo.', en: 'ODE solver with Runge-Kutta 4 and an interactive direction field.' },
+  { n: 'Yatzy', url: GH + 'Yatzy', es: 'Juego en Haskell con IA, interfaz de escritorio y servidor REST.', en: 'Haskell game with AI, a desktop interface and a REST server.' },
+  { n: 'Anime Data Science', url: GH + 'Anime-Data-Science-Project', es: 'EDA, ANOVA, regresión y K-Means en 4 notebooks.', en: 'EDA, ANOVA, regression and K-Means across 4 notebooks.' },
+  { n: 'Gwent Card Interpreter', url: GH + 'Gwent-Project', es: 'Lexer, parser y AST para un lenguaje de cartas en C# y Unity.', en: 'Lexer, parser and AST for a card language in C# and Unity.' }
+];
+var GROUPS = [
+  { es: 'Lenguajes', en: 'Languages', v: ['C#', 'Python', 'TypeScript', 'JavaScript', 'Haskell'] },
+  { es: 'Backend', en: 'Backend', v: ['NestJS', 'Django', 'FastAPI', 'Node.js', 'Kafka', 'Prisma', 'JWT / RBAC'] },
+  { es: 'Datos', en: 'Data', v: ['PostgreSQL', 'MongoDB'] },
+  { es: 'Infraestructura', en: 'Infrastructure', v: ['Docker', 'Docker Compose', 'Linux', 'iptables', 'Railway'] },
+  { es: 'IA y búsqueda', en: 'AI and search', v: ['RAG', 'BM25', 'FAISS', 'Groq', 'Transformers'] },
+  { es: 'Matemática', en: 'Math', v: ['SimPy', 'NumPy', 'pandas', 'scikit-learn', 'SciPy'] },
+  { es: 'Frontend', en: 'Frontend', v: ['React', 'Angular', 'Next.js'] }
+];
+var WORDS = ['NestJS', 'Django', 'Next.js', 'Kafka', 'PostgreSQL', 'MongoDB', 'Docker', 'FastAPI', 'Python', 'C#', 'TypeScript', 'Haskell', 'React', 'Angular', 'Linux', 'RAG', 'FAISS', 'BM25', 'SimPy', 'scikit-learn', 'Prisma', 'JWT', 'Git', 'Unity', 'iptables', 'Groq', 'Node.js', 'SciPy'];
+
+var lang = 'es';
+try { var saved = localStorage.getItem('ds-lang'); if (saved === 'en' || saved === 'es') lang = saved; else if ((navigator.language || '').slice(0, 2) === 'en') lang = 'en'; } catch (e) {}
+
+function chips(a) { return '<ul class="chips">' + a.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>'; }
+
+function render() {
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.getElementById('nav').innerHTML = t.nav.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join('');
+  document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
+
+  document.getElementById('hero').innerHTML =
+    '<p class="eyebrow">' + STAR + t.eyebrow + '</p>' +
+    '<h1 id="h1">Darian Santamarina</h1>' +
+    '<p class="lead">' + t.lead + '</p>' +
+    '<div class="cta"><a class="btn primary" href="#projects">' + t.cta1 + '</a><a class="btn ghost" href="#contact">' + t.cta2 + '</a></div>' +
+    '<ul class="facts">' + t.facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
+    '<p class="hint">' + STAR + t.hint + '</p>';
+
+  document.getElementById('aboutBox').innerHTML =
+    '<p class="eyebrow">' + STAR + t.aboutEy + '</p><h2>' + t.aboutT + '</h2>' +
+    '<div class="about-grid"><div class="glass"><p>' + t.about + '</p><p class="muted" style="margin:0">' + t.aboutB + '</p></div>' +
+    '<div class="glass"><div class="kv"><small>' + t.studies + '</small><h3>' + t.degree + '</h3><span class="muted">' + t.uni + '</span></div>' +
+    '<div class="kv"><small>' + t.strong + '</small><span class="muted">' + t.strongV + '</span></div></div></div>';
+
+  document.getElementById('workBox').innerHTML =
+    '<p class="eyebrow">' + STAR + t.workEy + '</p><h2>' + t.workT + '</h2>' +
+    '<div class="glass exp"><div><h3>' + t.role + '</h3><div class="muted" style="margin-bottom:10px">' + t.site + '</div>' + chips(t.stack) +
+    '<ul>' + t.workB.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="stats"><div class="stat"><b>' + t.s1[0] + '</b><span>' + t.s1[1] + '</span></div><div class="stat"><b>' + t.s2[0] + '</b><span>' + t.s2[1] + '</span></div></div></div>';
+
+  document.getElementById('projBox').innerHTML =
+    '<p class="eyebrow">' + STAR + t.projEy + '</p><h2>' + t.projT + '</h2>' +
+    '<div class="grid">' + PROJECTS.map(function (p) {
+      var st = Array.isArray(p.stack) ? p.stack : p.stack[lang];
+      return '<article class="proj glass' + (p.feat ? ' feat' : '') + (p.wide ? ' wide' : '') + '">' +
+        '<span class="tag">' + p.tag[lang] + '</span><h3>' + p.name[lang] + '</h3>' +
+        '<p>' + p.desc[lang] + '</p>' + chips(st) +
+        '<div class="metric">' + p.metric[lang] + '</div>' +
+        '<a class="repo" href="' + p.url + '" target="_blank" rel="noopener">' + t.repo + ' &rarr;</a></article>';
+    }).join('') + '</div>' +
+    '<div class="glass more"><h3>' + t.moreT + '</h3><ul>' + MORE.map(function (m) {
+      return '<li><a href="' + m.url + '" target="_blank" rel="noopener">' + m.n + '</a> · ' + m[lang] + '</li>';
+    }).join('') + '</ul></div>';
+
+  document.getElementById('skillBox').innerHTML =
+    '<p class="eyebrow">' + STAR + t.skillEy + '</p><h2>' + t.skillT + '</h2>' +
+    '<div class="skills"><div class="glass groups">' + GROUPS.map(function (g) {
+      return '<div class="group"><h3>' + g[lang] + '</h3>' + chips(g.v) + '</div>';
+    }).join('') + '</div><div class="sphere-box"><div class="sphere" id="sphere" aria-hidden="true"></div></div></div>';
+  buildSphere();
+
+  document.getElementById('contactBox').innerHTML =
+    '<div class="glass contact"><p class="eyebrow">' + STAR + t.contEy + '</p><h2>' + t.contT + '</h2>' +
+    '<p class="muted" style="max-width:32em;margin-inline:auto">' + t.contP + '</p>' +
+    '<div class="mail"><code>' + EMAIL + '</code><button type="button" class="btn ghost" id="copy">' + t.copy + '</button></div>' +
+    '<div class="links-row"><a class="btn primary" href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>' +
+    '<a class="btn ghost" href="' + GITHUB + '" target="_blank" rel="noopener">GitHub</a></div></div>';
+  document.getElementById('foot').textContent = t.foot;
+}
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.lang button');
+  if (b) {
+    lang = b.dataset.lang;
+    try { localStorage.setItem('ds-lang', lang); } catch (err) {}
+    render();
+    return;
+  }
+  var c = e.target.closest && e.target.closest('#copy');
+  if (c) {
+    var done = function () { c.textContent = T[lang].copied; setTimeout(function () { c.textContent = T[lang].copy; }, 1600); };
+    var fallback = function () {
+      var code = document.querySelector('.mail code');
+      var r = document.createRange(); r.selectNodeContents(code);
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r); done();
+    };
+    try { navigator.clipboard.writeText(EMAIL).then(done, fallback); } catch (err) { fallback(); }
+  }
+});
+
+/* ---------- 3D tilt on project cards ---------- */
+var COARSE = matchMedia('(pointer:coarse)').matches;
+var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('pointermove', function (e) {
+  var c = e.target.closest && e.target.closest('.proj');
+  if (!c || COARSE || REDUCE) return;
+  var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  c.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg');
+  c.style.setProperty('--rx', ((0.5 - y) * 9).toFixed(2) + 'deg');
+  c.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+  c.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+  c.classList.add('hot');
+});
+document.addEventListener('pointerout', function (e) {
+  var c = e.target.closest && e.target.closest('.proj');
+  if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.classList.remove('hot'); }
+});
+
+/* ---------- skills sphere (DOM, projected in 3D) ---------- */
+var sphere = { els: [], v: [], ax: 0.25, ay: 0, vx: 0, vy: 0.004, drag: false, lx: 0, ly: 0, vis: true };
+function buildSphere() {
+  var box = document.getElementById('sphere');
+  if (!box) return;
+  sphere.els = []; sphere.v = [];
+  var n = WORDS.length, ga = Math.PI * (3 - Math.sqrt(5));
+  for (var i = 0; i < n; i++) {
+    var y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), th = ga * i;
+    sphere.v.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+    var s = document.createElement('span'); s.className = 'sw'; s.textContent = WORDS[i];
+    box.appendChild(s); sphere.els.push(s);
+  }
+  box.addEventListener('pointerdown', function (e) { sphere.drag = true; sphere.lx = e.clientX; sphere.ly = e.clientY; box.style.cursor = 'grabbing'; try { box.setPointerCapture(e.pointerId); } catch (err) {} });
+  box.addEventListener('pointermove', function (e) {
+    if (!sphere.drag) return;
+    sphere.vy = (e.clientX - sphere.lx) * 0.0016; sphere.vx = (e.clientY - sphere.ly) * 0.0016;
+    sphere.lx = e.clientX; sphere.ly = e.clientY;
+  });
+  var up = function () { sphere.drag = false; box.style.cursor = 'grab'; };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { sphere.vis = en[0].isIntersecting; }).observe(box);
+  drawSphere(0);
+}
+function drawSphere(dt) {
+  var box = document.getElementById('sphere');
+  if (!box || !sphere.els.length) return;
+  if (!REDUCE) {
+    if (!sphere.drag) { sphere.vy += (0.004 - sphere.vy) * 0.03; sphere.vx *= 0.94; }
+    sphere.ay += sphere.vy; sphere.ax += sphere.vx;
+  }
+  var R = box.clientWidth * 0.4, cy = Math.cos(sphere.ay), sy = Math.sin(sphere.ay), cx = Math.cos(sphere.ax), sx = Math.sin(sphere.ax);
+  for (var i = 0; i < sphere.els.length; i++) {
+    var p = sphere.v[i], x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy, y2 = p[1] * cx - z1 * sx, z2 = p[1] * sx + z1 * cx;
+    var d = (z2 + 1) / 2;
+    sphere.els[i].style.transform = 'translate(-50%,-50%) translate(' + (x1 * R).toFixed(1) + 'px,' + (y2 * R).toFixed(1) + 'px) scale(' + (0.62 + 0.55 * d).toFixed(3) + ')';
+    sphere.els[i].style.opacity = (0.22 + 0.78 * d).toFixed(2);
+    sphere.els[i].style.zIndex = Math.round(d * 100);
+  }
+}
+(function sphereLoop() {
+  if (sphere.vis) drawSphere();
+  if (!REDUCE) requestAnimationFrame(sphereLoop);
+})();
+
+render();
+
+/* ---------- WebGL sky: castle, stars, fireworks, scroll-driven camera ---------- */
+(function () {
+  var canvas = document.getElementById('sky');
+  if (typeof THREE === 'undefined') { canvas.style.display = 'none'; return; }
+  try {
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.setClearColor(0x060a28, 1);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, COARSE ? 1.5 : 2));
+
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x6a3a86, 120, 520);
+    var camera = new THREE.PerspectiveCamera(52, 1, 0.5, 2000);
+
+    function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+    function glowTex(stops, size) {
+      size = size || 128;
+      var c = document.createElement('canvas'); c.width = c.height = size;
+      var g = c.getContext('2d'), gr = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      stops.forEach(function (s) { gr.addColorStop(s[0], s[1]); });
+      g.fillStyle = gr; g.fillRect(0, 0, size, size);
+      return new THREE.CanvasTexture(c);
+    }
+
+    /* sky dome */
+    var sky = new THREE.Mesh(new THREE.SphereGeometry(1200, 32, 16), new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, fog: false,
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'varying vec3 vP; void main(){ float h = clamp(vP.y, -0.2, 1.0);' +
+        'vec3 top = vec3(0.016, 0.027, 0.13); vec3 mid = vec3(0.12, 0.09, 0.36); vec3 low = vec3(0.50, 0.25, 0.58); vec3 hor = vec3(1.0, 0.62, 0.55);' +
+        'vec3 c = mix(hor, low, smoothstep(0.0, 0.16, h)); c = mix(c, mid, smoothstep(0.08, 0.45, h)); c = mix(c, top, smoothstep(0.35, 0.95, h));' +
+        'gl_FragColor = vec4(c, 1.0); }'
+    }));
+    scene.add(sky);
+
+    /* stars */
+    var starN = COARSE ? 900 : 1800, sp = new Float32Array(starN * 3), ss = new Float32Array(starN), sph = new Float32Array(starN);
+    for (var i = 0; i < starN; i++) {
+      var th = Math.random() * Math.PI * 2, y = 0.02 + 0.98 * Math.pow(Math.random(), 0.8), r = Math.sqrt(1 - y * y), R = 1000;
+      sp[i * 3] = R * r * Math.cos(th); sp[i * 3 + 1] = R * y; sp[i * 3 + 2] = R * r * Math.sin(th);
+      ss[i] = 1.4 + Math.random() * 3.2; sph[i] = Math.random();
+    }
+    var sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+    sg.setAttribute('aSize', new THREE.BufferAttribute(ss, 1));
+    sg.setAttribute('aPh', new THREE.BufferAttribute(sph, 1));
+    var starMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() } },
+      vertexShader: 'attribute float aSize; attribute float aPh; uniform float uTime; uniform float uPx; varying float vA;' +
+        'void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);' +
+        'gl_PointSize = aSize * uPx * (1.0 + 0.35 * sin(uTime * 1.6 + aPh * 6.2831));' +
+        'vA = 0.55 + 0.45 * sin(uTime * 1.3 + aPh * 40.0); }',
+      fragmentShader: 'varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d); a *= a; gl_FragColor = vec4(vec3(1.0, 0.96, 0.85), a * vA); }'
+    });
+    var stars = new THREE.Points(sg, starMat); stars.frustumCulled = false; scene.add(stars);
+
+    /* moon */
+    var moonTex = glowTex([[0, 'rgba(255,252,235,1)'], [0.18, 'rgba(255,248,220,1)'], [0.22, 'rgba(255,240,200,0.35)'], [0.5, 'rgba(255,225,170,0.12)'], [1, 'rgba(255,225,170,0)']], 256);
+    var moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, fog: false, depthWrite: false, transparent: true }));
+    moon.position.set(-420, 520, -800); moon.scale.set(300, 300, 1); scene.add(moon);
+
+    /* lights */
+    scene.add(new THREE.HemisphereLight(0x9aa8ff, 0x3a2a6b, 0.95));
+    var moonLight = new THREE.DirectionalLight(0xdfe6ff, 0.9); moonLight.position.set(-40, 60, 40); scene.add(moonLight);
+    var warm = new THREE.PointLight(0xffc86b, 1.3, 90); warm.position.set(0, 16, 12); scene.add(warm);
+
+    /* ground */
+    var mound = new THREE.Mesh(new THREE.SphereGeometry(70, 40, 20), new THREE.MeshLambertMaterial({ color: 0x2b2a72 }));
+    mound.scale.set(1, 0.16, 0.9); mound.position.y = -9.2; scene.add(mound);
+    var plane = new THREE.Mesh(new THREE.CircleGeometry(1400, 48), new THREE.MeshBasicMaterial({ color: 0x17153f }));
+    plane.rotation.x = -Math.PI / 2; plane.position.y = -6; scene.add(plane);
+
+    /* trees */
+    var treeN = COARSE ? 40 : 80, trees = new THREE.InstancedMesh(new THREE.ConeGeometry(1.5, 5, 7), new THREE.MeshLambertMaterial({ color: 0x1c2a66 }), treeN), dummy = new THREE.Object3D();
+    for (var t = 0; t < treeN; t++) {
+      var a = Math.random() * Math.PI * 2, rr = 26 + Math.random() * 34, x = Math.cos(a) * rr, z = Math.sin(a) * rr * 0.9;
+      var nx = x / 70, nz = z / 63, ys = -9.2 + 11.2 * Math.sqrt(Math.max(0, 1 - nx * nx - nz * nz));
+      var sc = 0.7 + Math.random() * 1.2;
+      dummy.position.set(x, ys + 2.2 * sc, z); dummy.scale.set(sc, sc * (1 + Math.random() * 0.6), sc); dummy.updateMatrix(); trees.setMatrixAt(t, dummy.matrix);
+    }
+    trees.instanceMatrix.needsUpdate = true; scene.add(trees);
+
+    /* castle */
+    var stone = new THREE.MeshStandardMaterial({ color: 0xece7ff, roughness: 0.85, metalness: 0, emissive: 0x1a1450, emissiveIntensity: 0.35 });
+    var roofs = {
+      blue: new THREE.MeshStandardMaterial({ color: 0x4a6cf0, roughness: 0.5, metalness: 0.1, emissive: 0x0c1a66, emissiveIntensity: 0.5 }),
+      rose: new THREE.MeshStandardMaterial({ color: 0xe0568f, roughness: 0.5, metalness: 0.1, emissive: 0x5a1040, emissiveIntensity: 0.5 }),
+      teal: new THREE.MeshStandardMaterial({ color: 0x2fb5ad, roughness: 0.5, metalness: 0.1, emissive: 0x064a48, emissiveIntensity: 0.5 })
+    };
+    var gold = new THREE.MeshStandardMaterial({ color: 0xffd36b, roughness: 0.3, metalness: 0.6, emissive: 0x6a4a00, emissiveIntensity: 0.5 });
+    var winMat = new THREE.MeshBasicMaterial({ color: 0xffd36b });
+    var flagMat = new THREE.MeshBasicMaterial({ color: 0xff8fb8, side: THREE.DoubleSide });
+    var castle = new THREE.Group(); scene.add(castle);
+    var flags = [], glowSprites = [];
+    var winGlow = glowTex([[0, 'rgba(255,211,107,0.9)'], [0.4, 'rgba(255,200,100,0.25)'], [1, 'rgba(255,200,100,0)']], 64);
+
+    function tower(x, z, rad, h, rh, roof, nwin) {
+      var g = new THREE.Group(); g.position.set(x, 2, z);
+      var body = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.92, rad, h, 20), stone); body.position.y = h / 2; g.add(body);
+      var ring = new THREE.Mesh(new THREE.CylinderGeometry(rad * 1.18, rad * 1.18, 0.7, 20), stone); ring.position.y = h; g.add(ring);
+      var cone = new THREE.Mesh(new THREE.ConeGeometry(rad * 1.22, rh, 20), roofs[roof]); cone.position.y = h + 0.35 + rh / 2; g.add(cone);
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), gold); pole.position.y = h + 0.35 + rh + 1.0; g.add(pole);
+      var fg = new THREE.PlaneGeometry(1.4, 0.75); fg.translate(0.7, 0, 0);
+      var flag = new THREE.Mesh(fg, flagMat); flag.position.set(0, h + 0.35 + rh + 1.7, 0); g.add(flag); flags.push(flag);
+      var n = nwin === undefined ? Math.max(2, Math.floor(h / 3.4)) : nwin;
+      for (var k = 0; k < n; k++) {
+        var a = (Math.random() < 0.7) ? (0.12 + Math.random() * 0.76) * Math.PI : Math.random() * Math.PI * 2;
+        var wy = 3 + k * (h - 5) / Math.max(1, n), rad2 = rad * (1 - 0.08 * wy / h) + 0.03;
+        var w = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 1.15), winMat);
+        w.position.set(Math.cos(a) * rad2, wy, Math.sin(a) * rad2); w.rotation.y = Math.PI / 2 - a; g.add(w);
+        if (Math.sin(a) > 0.3 && Math.random() < 0.45) {
+          var sprt = new THREE.Sprite(new THREE.SpriteMaterial({ map: winGlow, fog: false, depthWrite: false, transparent: true, blending: THREE.AdditiveBlending, opacity: 0.7 }));
+          sprt.position.set(Math.cos(a) * (rad2 + 0.3), wy, Math.sin(a) * (rad2 + 0.3)); sprt.scale.set(3, 3, 1); g.add(sprt); glowSprites.push(sprt);
+        }
+      }
+      castle.add(g); return g;
+    }
+    function wall(x, z, w, h, d) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), stone); m.position.set(x, 2 + h / 2, z); castle.add(m);
+      var ledge = new THREE.Mesh(new THREE.BoxGeometry(w, 0.5, d + 0.5), stone); ledge.position.set(x, 2 + h, z); castle.add(ledge);
+    }
+    /* keep and flanking spires */
+    tower(0, -2, 4.4, 17, 11, 'blue', 7);
+    tower(-5.6, -3, 2.3, 21, 10.5, 'rose', 5); tower(5.6, -3, 2.3, 21, 10.5, 'rose', 5);
+    /* gatehouse */
+    var gate = new THREE.Mesh(new THREE.BoxGeometry(7.6, 8, 5), stone); gate.position.set(0, 2 + 4, 6.5); castle.add(gate);
+    var arch = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 4.2), new THREE.MeshBasicMaterial({ color: 0x120e30 })); arch.position.set(0, 2 + 2.1, 9.02); castle.add(arch);
+    var archGlow = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 3.2), new THREE.MeshBasicMaterial({ color: 0xffc86b })); archGlow.position.set(0, 2 + 1.7, 9.03); castle.add(archGlow);
+    tower(-4.2, 7, 1.6, 10, 5.5, 'rose', 2); tower(4.2, 7, 1.6, 10, 5.5, 'rose', 2);
+    /* main side towers and walls */
+    tower(-10, 0, 3.1, 15, 9.5, 'teal'); tower(10, 0, 3.1, 15, 9.5, 'teal');
+    tower(-17.5, 2, 2.4, 11, 7, 'rose'); tower(17.5, 2, 2.4, 11, 7, 'rose');
+    tower(-24.5, 5, 1.9, 8, 5.5, 'blue'); tower(24.5, 5, 1.9, 8, 5.5, 'blue');
+    tower(-7, -9, 2.5, 14, 9, 'blue'); tower(7, -9, 2.5, 14, 9, 'blue');
+    wall(-13.8, 1, 5, 7, 1.8); wall(13.8, 1, 5, 7, 1.8); wall(-21, 3.5, 4.6, 5.5, 1.6); wall(21, 3.5, 4.6, 5.5, 1.6);
+    wall(0, 1, 6, 9, 2.4);
+
+    /* clouds */
+    var cloudTex = glowTex([[0, 'rgba(255,200,235,0.55)'], [0.5, 'rgba(190,150,255,0.22)'], [1, 'rgba(150,120,255,0)']], 128), clouds = [];
+    for (var c = 0; c < (COARSE ? 8 : 14); c++) {
+      var cs = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, fog: false, depthWrite: false, transparent: true, opacity: 0.5 }));
+      var sc2 = 60 + Math.random() * 90; cs.scale.set(sc2, sc2 * 0.45, 1);
+      cs.position.set((Math.random() - 0.5) * 220, 18 + Math.random() * 46, -50 + Math.random() * 90); cs.userData.sp = 0.4 + Math.random() * 0.7;
+      scene.add(cs); clouds.push(cs);
+    }
+
+    /* fireflies */
+    var ffN = COARSE ? 70 : 150, ffPos = new Float32Array(ffN * 3), ffBase = [];
+    for (var f = 0; f < ffN; f++) {
+      var fa = Math.random() * Math.PI * 2, fr = 14 + Math.random() * 40;
+      ffBase.push([Math.cos(fa) * fr, 3 + Math.random() * 18, Math.sin(fa) * fr * 0.8 + 6, Math.random() * 6.28]);
+    }
+    var ffGeo = new THREE.BufferGeometry(); ffGeo.setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
+    var sparkTex = glowTex([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(255,255,255,0.7)'], [1, 'rgba(255,255,255,0)']], 64);
+    var fireflies = new THREE.Points(ffGeo, new THREE.PointsMaterial({ size: 0.7, map: sparkTex, color: 0xffe9a0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+    fireflies.frustumCulled = false; scene.add(fireflies);
+
+    /* particle pools (fireworks and pixie dust) */
+    function makePool(n, size) {
+      var P = { n: n, pos: new Float32Array(n * 3), col: new Float32Array(n * 3), base: new Float32Array(n * 3), vel: new Float32Array(n * 3), life: new Float32Array(n), max: new Float32Array(n), head: 0 };
+      for (var i = 0; i < n; i++) P.pos[i * 3 + 1] = -9999;
+      P.geo = new THREE.BufferGeometry();
+      P.geo.setAttribute('position', new THREE.BufferAttribute(P.pos, 3)); P.geo.setAttribute('color', new THREE.BufferAttribute(P.col, 3));
+      P.pts = new THREE.Points(P.geo, new THREE.PointsMaterial({ size: size, map: sparkTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+      P.pts.frustumCulled = false; scene.add(P.pts);
+      P.spawn = function (x, y, z, vx, vy, vz, r, g, b, life) {
+        var k = P.head; P.head = (P.head + 1) % P.n;
+        P.pos[k * 3] = x; P.pos[k * 3 + 1] = y; P.pos[k * 3 + 2] = z;
+        P.vel[k * 3] = vx; P.vel[k * 3 + 1] = vy; P.vel[k * 3 + 2] = vz;
+        P.base[k * 3] = r; P.base[k * 3 + 1] = g; P.base[k * 3 + 2] = b; P.life[k] = life; P.max[k] = life;
+      };
+      P.update = function (dt, grav, drag) {
+        var damp = Math.max(0, 1 - drag * dt);
+        for (var i = 0; i < P.n; i++) {
+          if (P.life[i] <= 0) continue;
+          P.life[i] -= dt;
+          if (P.life[i] <= 0) { P.pos[i * 3 + 1] = -9999; P.col[i * 3] = P.col[i * 3 + 1] = P.col[i * 3 + 2] = 0; continue; }
+          P.vel[i * 3 + 1] -= grav * dt; P.vel[i * 3] *= damp; P.vel[i * 3 + 1] *= damp; P.vel[i * 3 + 2] *= damp;
+          P.pos[i * 3] += P.vel[i * 3] * dt; P.pos[i * 3 + 1] += P.vel[i * 3 + 1] * dt; P.pos[i * 3 + 2] += P.vel[i * 3 + 2] * dt;
+          var f = P.life[i] / P.max[i]; f = f * f * (3 - 2 * f);
+          P.col[i * 3] = P.base[i * 3] * f; P.col[i * 3 + 1] = P.base[i * 3 + 1] * f; P.col[i * 3 + 2] = P.base[i * 3 + 2] * f;
+        }
+        P.geo.attributes.position.needsUpdate = true; P.geo.attributes.color.needsUpdate = true;
+      };
+      return P;
+    }
+    var fw = makePool(COARSE ? 2600 : 5200, 1.7), dust = makePool(COARSE ? 160 : 360, 0.45);
+    var PAL = [[1, 0.82, 0.42], [1, 0.56, 0.72], [0.53, 0.9, 1], [0.8, 0.7, 1], [1, 1, 1], [1, 0.7, 0.4]];
+    function burst(x, y, z) {
+      var c = PAL[(Math.random() * PAL.length) | 0], c2 = PAL[(Math.random() * PAL.length) | 0], ring = Math.random() < 0.3, cnt = COARSE ? 70 : 120, sp0 = 9 + Math.random() * 6;
+      for (var i = 0; i < cnt; i++) {
+        var u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u), spd = ring ? sp0 : sp0 * (0.35 + Math.random() * 0.65), cc = Math.random() < 0.7 ? c : c2;
+        var dx = s * Math.cos(th), dy = ring ? Math.sin(th) : u, dz = ring ? Math.cos(th) * 0.3 : s * Math.sin(th);
+        if (ring) { dx = Math.cos(th); dy = Math.sin(th); dz = 0.15 * (Math.random() - 0.5); }
+        fw.spawn(x, y, z, dx * spd, dy * spd, dz * spd, cc[0], cc[1], cc[2], 1.5 + Math.random() * 0.9);
+      }
+    }
+    var tmpV = new THREE.Vector3(), ray = new THREE.Raycaster();
+    function pointAt(cx, cy, dist) {
+      ray.setFromCamera({ x: (cx / innerWidth) * 2 - 1, y: -(cy / innerHeight) * 2 + 1 }, camera);
+      return tmpV.copy(ray.ray.origin).addScaledVector(ray.ray.direction, dist).clone();
+    }
+
+    /* input */
+    var mx = 0, my = 0, smx = 0, smy = 0;
+    window.addEventListener('pointermove', function (e) {
+      mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1;
+      if (REDUCE) return;
+      var p = pointAt(e.clientX, e.clientY, 30);
+      for (var i = 0; i < 3; i++) dust.spawn(p.x + (Math.random() - 0.5) * 0.6, p.y + (Math.random() - 0.5) * 0.6, p.z + (Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2 - 0.5, (Math.random() - 0.5) * 2, 1, 0.82 + Math.random() * 0.1, 0.45, 0.7 + Math.random() * 0.7);
+    }, { passive: true });
+    window.addEventListener('pointerdown', function (e) {
+      if (REDUCE) return;
+      if (e.target.closest && e.target.closest('a,button,.proj,.glass,.sphere,.bar,.lang')) return;
+      var p = pointAt(e.clientX, e.clientY, 140); burst(p.x, p.y, p.z);
+    });
+
+    /* camera rig driven by scroll */
+    function V(a) { return new THREE.Vector3(a[0], a[1], a[2]); }
+    var posCurve = new THREE.CatmullRomCurve3([[0, 8, 52], [-20, 15, 36], [16, 27, 25], [0, 42, 20], [0, 66, 12]].map(V), false, 'centripetal');
+    var tgtCurve = new THREE.CatmullRomCurve3([[0, 14, 0], [0, 19, 0], [0, 26, -2], [0, 40, -34], [0, 78, -70]].map(V), false, 'centripetal');
+    var W = 1, H = 1, prog = 0, progT = 0;
+    function onScroll() { var max = Math.max(1, document.documentElement.scrollHeight - innerHeight); progT = Math.min(1, Math.max(0, window.scrollY / max)); }
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', function () { resize(); onScroll(); });
+    resize(); onScroll(); prog = progT;
+
+    /* an opening burst so the first frame already has some magic */
+    if (!REDUCE) { burst(-22, 48, -30); burst(26, 56, -34); fw.update(0.55, 6, 1.1); }
+
+    var clock = new THREE.Clock(), nextBurst = 1.2, camPos = new THREE.Vector3(), camTgt = new THREE.Vector3(), frames = 0;
+    window.__scene = { get frames() { return frames; } };
+    function frame() {
+      requestAnimationFrame(frame);
+      var dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime;
+      prog += (progT - prog) * Math.min(1, dt * (REDUCE ? 20 : 4));
+      smx += (mx - smx) * Math.min(1, dt * 3); smy += (my - smy) * Math.min(1, dt * 3);
+      posCurve.getPoint(prog, camPos); tgtCurve.getPoint(prog, camTgt);
+      var aspect = W / H, back = aspect < 0.9 ? (0.9 - aspect) * 42 : 0;
+      camPos.z += back; camPos.y += back * 0.1;
+      camPos.x += smx * 2.4; camPos.y += -smy * 1.3; camTgt.x += smx * 2.4;
+      camera.position.copy(camPos); camera.lookAt(camTgt);
+      var off = aspect > 1.15 ? W * 0.2 * (1 - smooth(0, 0.2, prog)) : 0;
+      camera.setViewOffset(W, H, -off, 0, W, H); camera.updateProjectionMatrix();
+
+      starMat.uniforms.uTime.value = REDUCE ? 0 : t;
+      for (var i = 0; i < flags.length; i++) flags[i].rotation.y = REDUCE ? 0 : Math.sin(t * 2.2 + i) * 0.45;
+      for (var g = 0; g < glowSprites.length; g++) glowSprites[g].material.opacity = REDUCE ? 0.7 : 0.55 + 0.25 * Math.sin(t * 1.7 + g * 1.9);
+      warm.intensity = REDUCE ? 1.3 : 1.2 + 0.15 * Math.sin(t * 2.1);
+      if (!REDUCE) {
+        for (var c = 0; c < clouds.length; c++) { clouds[c].position.x += clouds[c].userData.sp * dt; if (clouds[c].position.x > 130) clouds[c].position.x = -130; }
+        for (var k = 0; k < ffN; k++) {
+          var b = ffBase[k]; ffPos[k * 3] = b[0] + Math.sin(t * 0.5 + b[3]) * 2.2; ffPos[k * 3 + 1] = b[1] + Math.sin(t * 0.8 + b[3] * 2) * 1.6 + (t * 0.3 + b[3]) % 3; ffPos[k * 3 + 2] = b[2] + Math.cos(t * 0.45 + b[3]) * 2.2;
+        }
+        ffGeo.attributes.position.needsUpdate = true;
+        nextBurst -= dt;
+        if (nextBurst <= 0) { nextBurst = 1.8 + Math.random() * 2.2; burst((Math.random() - 0.5) * 90, 36 + Math.random() * 34, -40 + Math.random() * 30); }
+        fw.update(dt, 6, 1.1); dust.update(dt, 0.8, 1.6);
+      }
+      renderer.render(scene, camera); frames++;
+    }
+    frame();
+  } catch (err) {
+    canvas.style.display = 'none';
+    if (window.console) console.error('Sky scene failed', err);
+  }
+})();
+</script>

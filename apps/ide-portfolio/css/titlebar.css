@@ -1,0 +1,24 @@
+/* title bar */
+.titlebar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--bar); border-bottom: 1px solid var(--line); padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
+.tb-left { display: flex; align-items: center; gap: 4px; min-width: 0; flex: none; }
+.dots { display: flex; gap: 7px; margin-right: 10px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: #2a3166; }
+.dots i:nth-child(1) { background: #ff6b8b; } .dots i:nth-child(2) { background: #ffd36b; } .dots i:nth-child(3) { background: #7ee0a4; }
+.menu { display: flex; gap: 0; flex: none; }
+.menu span { padding: 3px 7px; font-size: 12.5px; white-space: nowrap; border-radius: 5px; color: #aeb3dd; cursor: default; }
+.menu span:hover { background: var(--hover); color: var(--text); }
+.hamb { display: none; width: 30px; height: 28px; place-items: center; border-radius: 5px; }
+.hamb:hover { background: var(--hover); }
+.cmd { width: 100%; max-width: 440px; justify-self: center; display: flex; align-items: center; justify-content: center; gap: 8px; height: 24px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255, 255, 255, 0.03); color: var(--muted); font-size: 12px; cursor: pointer; min-width: 0; padding: 0 10px; }
+.cmd:hover { border-color: #2c3470; color: var(--text); }
+.cmd span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmd kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+.tb-right { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { padding: 2px 9px; font-size: 11px; font-weight: 700; letter-spacing: .05em; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #1b1440; }
+
+
+/* tight desktop widths: drop the decorative menu, then the layout toggles, so the search bar never gets squeezed */
+@media (max-width: 1180px) { .menu { display: none; } }
+@media (max-width: 1000px) { .lay { display: none; } }

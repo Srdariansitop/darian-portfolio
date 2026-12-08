@@ -1,0 +1,9 @@
+/* status bar */
+.status { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #1a1f52; color: #cfd2f4; font-size: 12px; padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px)); white-space: nowrap; overflow: hidden; }
+.status > div { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.status .it { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; }
+.status button.it:hover, .status a.it:hover { background: rgba(255, 255, 255, 0.12); }
+.status svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.status .remote { background: var(--accent); color: #1b1440; font-weight: 700; }
+.status a { color: inherit; text-decoration: none; }
+

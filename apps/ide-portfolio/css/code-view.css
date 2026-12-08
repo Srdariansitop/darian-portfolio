@@ -1,0 +1,9 @@
+/* code views */
+.code { font-family: var(--mono); font-size: 13px; line-height: 1.75; margin: 0; counter-reset: ln; }
+.ln { display: flex; gap: 18px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.75em; }
+.ln .no { flex: none; width: 2.2em; text-align: right; color: #4a5287; user-select: none; }
+.ln .cd { min-width: 0; }
+.k { color: var(--aqua); } .s { color: var(--accent); } .n { color: var(--rose); } .p { color: #8a92c6; } .c { color: #6f7bb3; font-style: italic; } .kw { color: var(--violet); } .v { color: #fff; }
+.code a { color: var(--accent); text-decoration-color: rgba(255, 211, 107, .4); text-underline-offset: 3px; }
+.code a:hover { color: #fff; }
+

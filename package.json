@@ -1,0 +1,17 @@
+{
+  "name": "darian-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve apps/ide-portfolio",
+    "dev:castle": "npx serve apps/castle-site",
+    "test": "node tests/smoke.js",
+    "skills:install": "sh scripts/install-skills.sh",
+    "docs": "node documentation/generate-docs.js",
+    "icons": "node scripts/build-icons.js",
+    "cv": "node scripts/build-cv.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0",
+    "@vscode/codicons": "latest"
+  }
+}

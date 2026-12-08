@@ -1,0 +1,18 @@
+/* hero */
+.hero-top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
+.avatar { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 28px; letter-spacing: .02em; color: #1b1440; background: conic-gradient(from 210deg, #ffd36b, #ff8fb8, #86e6ff, #ffd36b); box-shadow: 0 0 0 4px rgba(255, 211, 107, .15), 0 0 40px rgba(255, 211, 107, .18); }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; border: 1px solid #5a4aa8; background: rgba(120, 90, 220, 0.12); color: #e5dcff; font-size: 14px; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(126, 224, 164, .6); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(126, 224, 164, 0); } 100% { box-shadow: 0 0 0 0 rgba(126, 224, 164, 0); } }
+.role { font-family: var(--mono); font-size: clamp(1.15rem, 2.6vw, 1.6rem); margin: 0 0 20px; display: flex; gap: 8px; align-items: center; }
+.role .br { color: var(--muted); }
+.caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); margin-left: 2px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.fsec { padding: 34px 0 44px; min-height: 80%; border-top: 1px dashed var(--line); }
+.fsec:first-child { padding-top: 0; border-top: 0; }
+.fhead { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 0 0 22px; }
+.rail { position: fixed; right: 26px; top: 50%; transform: translateY(-50%); display: none; flex-direction: column; gap: 14px; padding: 14px 10px; border-radius: 999px; background: #05071a; border: 1px solid var(--line); z-index: 2; }
+.rail a, .rail button { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #f1f1ff; color: #0c1026; font-weight: 800; font-size: 13px; text-decoration: none; transition: transform .15s; }
+.rail a:hover, .rail button:hover { transform: scale(1.1); background: var(--accent); }
+@media (min-width: 1100px) { .rail { display: flex; } .soc-inline { display: none; } }
+

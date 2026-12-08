@@ -1,0 +1,113 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=1.3cm,bottom=1.2cm,left=1.6cm,right=1.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+
+\hypersetup{pdftitle={CV Darian Santamarina},pdfauthor={Darian Santamarina}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}{\normalsize\bfseries\scshape}{}{0pt}{}[\vspace{-5pt}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+
+% \entry{titulo en negrita}{detalle}{enlace o vacio}
+\newcommand{\entry}[3]{\vspace{5pt}\noindent\textbf{#1} \textperiodcentered\ {\small #2}\hfill {\small #3}\par\nopagebreak\vspace{1pt}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Darian Santamarina}\\[3pt]
+  \textbf{Desarrollador Backend Junior} \textperiodcentered\ Estudiante de Ciencias de la Computación, Universidad de La Habana\\[2pt]
+  {\small La Habana, Cuba \textperiodcentered\ dariansantamarina@gmail.com \textperiodcentered\ +53 58428648}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/dari\%C3\%A1n-santamarina-040758385}{linkedin.com/in/darián-santamarina-040758385} \textperiodcentered\ \href{https://github.com/Srdariansitop}{github.com/Srdariansitop}}
+\end{center}
+
+\section{Perfil}
+Estudiante de cuarto año (último) de Ciencias de la Computación (Cibernética), enfocado en backend y sistemas. Construyo servicios con NestJS, PostgreSQL, MongoDB, Kafka y Docker, y aplico matemática (optimización, estadística, simulación) a sistemas de búsqueda, IA y redes.
+
+\section{Skills}
+\begin{itemize}
+  \item \textbf{Lenguajes:} C\#, Python, TypeScript/JavaScript, Haskell
+  \item \textbf{Backend:} NestJS, Node.js, APIs REST, microservicios, JWT y RBAC, Apache Kafka, Prisma, FastAPI, Django
+  \item \textbf{Bases de datos:} PostgreSQL, MongoDB
+  \item \textbf{Infraestructura:} Docker, Docker Compose, Linux (iptables, NAT, conntrack), despliegue en Railway y Neon
+  \item \textbf{IA y búsqueda:} RAG, BM25, embeddings y FAISS, APIs de LLM (Groq), modelos locales con Transformers
+  \item \textbf{Datos y matemática:} SimPy, Runge-Kutta, NumPy, pandas, scikit-learn, SciPy
+  \item \textbf{Lenguajes e intérpretes:} lexer, parser y AST; Unity (C\#)
+  \item \textbf{Frontend:} React, Angular, Next.js
+  \item \textbf{Calidad y control de versiones:} pruebas e2e, Git y GitHub
+\end{itemize}
+
+\section{Experiencia}
+\entry{Cofundador y desarrollador \textperiodcentered\ BuscoPincha}{sitio web cubano de empleo \textperiodcentered\ Django, Next.js \textperiodcentered\ \href{https://buscopincha.com}{buscopincha.com}}{Dic 2025 -- Actualidad}
+\begin{itemize}
+  \item Desarrollé el sitio en equipo con Django y Next.js.
+  \item Alcanzamos 1.400 usuarios en 3 meses.
+\end{itemize}
+
+\entry{Prácticas laborales \textperiodcentered\ Universidad de La Habana}{Grupo de investigación \textperiodcentered\ Departamento de Investigación en IA}{Feb 2024 -- Actualidad}
+
+\section{Proyectos destacados}
+\entry{AI Job Search Cuba (adaptación de código abierto)}{Python, Bun, \LaTeX, Notion MCP, GitHub Actions}{\href{https://github.com/Srdariansitop/ai-job-search-cuba}{repo}}
+\begin{itemize}
+  \item Adapté un agente de búsqueda de empleo con IA (fork de Affan-p/ai-job-search) al mercado cubano y al remoto internacional: integré 5 fuentes (BuscoPincha, CuCoders, Himalayas, LinkedIn, freehire).
+  \item Flujo completo: scraping, evaluación de compatibilidad, ranking, CV y carta en PDF con verificación ATS, preparación de entrevistas y seguimiento; 3 comandos principales y 10 adicionales.
+\end{itemize}
+
+\entry{Plataforma financiera de microservicios}{NestJS, Kafka, PostgreSQL, Docker}{\href{https://github.com/Srdariansitop/Wells-Fargo-Tecopos}{repo}}
+\begin{itemize}
+  \item Arquitectura desacoplada de 3 microservicios: API Gateway con rate limiting, servicio SSO (JWT, Bcrypt, RBAC con 2 roles) y servicio financiero que emite eventos a Kafka para 5 tipos de operación.
+  \item 8 endpoints principales, base de datos en Neon (PostgreSQL) y despliegue con Docker Compose y en Railway.
+\end{itemize}
+
+\entry{NewsIR, buscador de noticias con IA}{Python, FAISS, FastAPI, Docker}{\href{https://github.com/Srdariansitop/News-SRI}{repo}}
+\begin{itemize}
+  \item Crawler, índice BM25, embeddings con FAISS, recuperación híbrida y RAG con Groq: 5 modalidades de búsqueda.
+  \item API con FastAPI e interfaz web, empaquetadas con Docker.
+\end{itemize}
+
+\entry{Portal cautivo en Linux}{iptables, Python, TLS}{\href{https://github.com/Srdariansitop/Portal_Cautivo}{repo}}
+\begin{itemize}
+  \item Control de acceso a una red inalámbrica: firewall con NAT, DNAT, MASQUERADE y conntrack, y servidor HTTP/HTTPS en Python (sockets e hilos) con TLS autofirmado.
+  \item Sesiones por IP y MAC con expiración y 3 scripts de autorización y bloqueo dinámicos, sobre 2 interfaces de red.
+\end{itemize}
+
+\entry{Medical Priority Solver}{Python, LLMs, simulación}{\href{https://github.com/Srdariansitop/med-priority-solver}{repo}}
+\begin{itemize}
+  \item Prioriza pacientes de urgencias con recursos limitados: notas de triaje sintéticas con Llama 3.3 70B (Groq), análisis con un modelo local (Qwen2.5-0.5B) y scoring fisiológico.
+  \item Simulador con traslados entre hospitales, 3 modos de análisis y reportes automáticos.
+\end{itemize}
+
+\entry{Simulación del Canal de Panamá}{Python, SimPy}{\href{https://github.com/Srdariansitop/Panama-Canal-Simulation}{repo}}
+\begin{itemize}
+  \item Simulación de eventos discretos de 5 diques en serie con arribos no homogéneos y asignación greedy de capacidad.
+  \item Resultado: throughput de 31 a 33\,\% (730 a 740 barcos arribados, 230 a 240 salidos) y cuello de botella en el Dique 1, con hasta 122 barcos en cola.
+\end{itemize}
+
+\section{Otros proyectos y código abierto}
+\begin{itemize}
+  \item \textbf{Parking API} (NestJS, Prisma, PostgreSQL, MongoDB): reservas, ocupación y logs de auditoría con JWT y 3 roles; pruebas e2e para 4 casos de uso.
+  \item \textbf{EDO-Project} (Python, Tkinter): solver de EDO con Runge-Kutta 4, interpolación de Newton-Gregory, cálculo de errores y campo de direcciones interactivo.
+  \item \textbf{Yatzy} (Haskell, Gloss, Scotty): lógica pura, IA, interfaz de escritorio y servidor REST con 5 endpoints.
+  \item \textbf{Anime Data Science} (Python, scikit-learn): EDA, ANOVA y Kruskal-Wallis, regresión lineal y K-Means en 4 notebooks.
+  \item \textbf{Intérprete de cartas Gwent} (C\#, Unity): lexer, parser y AST para un lenguaje propio de definición de cartas; 5 tipos de carta, 3 rangos, 2 facciones y 6 fuentes de selección. \href{https://github.com/Srdariansitop/Gwent-Project}{repo}
+\end{itemize}
+
+\section{Formación e idiomas}
+\begin{itemize}
+  \item \textbf{Licenciatura en Ciencias de la Computación (Cibernética)}, Universidad de La Habana \textperiodcentered\ 2023 a la actualidad (4.º año, último). Mayor fortaleza: álgebra lineal, análisis matemático, modelos de optimización, estadística, estructuras de datos y redes.
+  \item \textbf{Idiomas:} español nativo \textperiodcentered\ inglés A1 \textperiodcentered\ francés A2
+\end{itemize}
+
+\end{document}
