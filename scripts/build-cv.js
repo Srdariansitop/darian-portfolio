@@ -1,24 +1,47 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 /**
- * Builds the CV PDFs from cv/*.tex and copies them to apps/ide-portfolio/assets/cv/ (where the site's
- * "Download CV" button reads them).   npm run cv
- * Needs pdflatex (TeX Live / MiKTeX). Without it, the PDFs already in cv/ are just copied.
+ * Builds (LaTeX -> PDF) and ships the CVs into the site's assets.
+ * - Compiles cv/*.tex with pdflatex (requires a TeX distribution, e.g. MiKTeX/TeX Live)
+ * - Copies the PDFs to assets/cv so the web's "Download CV" button serves them.
+ *
+ * Usage:
+ *   npm run cv          # build ES + EN
+ *   npm run cv -- es    # build Spanish only
+ *   npm run cv -- en    # build English only
  */
-const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
-const ROOT = path.resolve(__dirname, '..'), CV = path.join(ROOT, 'cv'), OUT = path.join(ROOT, 'apps', 'ide-portfolio', 'assets', 'cv');
-fs.mkdirSync(OUT, { recursive: true });
-const has = spawnSync('pdflatex', ['--version'], { shell: true }).status === 0;
-if (!has) console.warn('pdflatex not found: skipping the build and copying the existing PDFs.');
-for (const lang of ['ES', 'EN']) {
-  const name = 'CV_Darian_Santamarina_' + lang;
-  if (has) {
+const { execSync } = require('child_process');
+const { copyFileSync, existsSync, mkdirSync } = require('fs');
+const { join } = require('path');
+
+const root = join(__dirname, '..');
+const cvDir = join(root, 'cv');
+const outDir = join(root, 'assets', 'cv');
+const targets = {
+  es: 'CV_Darian_Santamarina_ES.tex',
+  en: 'CV_Darian_Santamarina_EN.tex'
+};
+
+const args = process.argv.slice(2).filter(a => a === 'es' || a === 'en');
+const langs = args.length ? args : ['es', 'en'];
+mkdirSync(outDir, { recursive: true });
+
+for (const lang of langs) {
+  const tex = targets[lang];
+  const texPath = join(cvDir, tex);
+  if (!existsSync(texPath)) { console.error('Missing: ' + texPath); process.exit(1); }
+  console.log('> pdflatex ' + tex);
+  try {
+    // run twice for layout/refs; keep output quiet; stay inside cv/ for aux files
     for (let i = 0; i < 2; i++) {
-      const r = spawnSync('pdflatex', ['-interaction=nonstopmode', '-halt-on-error', name + '.tex'], { cwd: CV, shell: true, encoding: 'utf8' });
-      if (r.status !== 0) { console.error(r.stdout.slice(-1500)); process.exit(1); }
+      execSync(`pdflatex -interaction=nonstopmode -halt-on-error "${tex}"`, { cwd: cvDir, stdio: 'pipe' });
     }
-    for (const e of ['aux', 'log', 'out']) fs.rmSync(path.join(CV, name + '.' + e), { force: true });
+  } catch (e) {
+    const log = e.stdout ? e.stdout.toString().slice(-1200) : e.message;
+    console.error('pdflatex failed for ' + tex + ':\n' + log);
+    process.exit(1);
   }
-  if (!fs.existsSync(path.join(CV, name + '.pdf'))) { console.error('Missing cv/' + name + '.pdf'); process.exit(1); }
-  fs.copyFileSync(path.join(CV, name + '.pdf'), path.join(OUT, name + '.pdf'));
-  console.log('OK ' + name + '.pdf');
+  const pdf = tex.replace(/\.tex$/, '.pdf');
+  copyFileSync(join(cvDir, pdf), join(outDir, pdf));
+  console.log('  -> assets/cv/' + pdf);
 }
+console.log('Done.');

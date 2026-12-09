@@ -7,7 +7,7 @@ description: Add a new top-level file/section (like skills.yaml or contacto.ts) 
 
 There are two kinds of files. **Page files** (`FILES`) are sections of the long page, which must END at `contacto`. **Project files** (`PFILES`, folder `proyectos`) open as their own view and are generated from `PROJECTS`; do not add sections to the long page by editing `PFILES`.
 
-Every section is a FILE in `apps/ide-portfolio/js/components/files.js`:
+Every section is a FILE in `js/components/files.js`:
 
 `{ id, name, ext, outline: [], render: function () { return '<div class="in">...</div>'; }, text: function () { return 'searchable text'; } }`
 

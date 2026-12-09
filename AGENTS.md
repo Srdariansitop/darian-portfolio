@@ -2,8 +2,7 @@
 
 Monorepo, no build step (open `index.html` or `npm run dev`).
 
-- `apps/ide-portfolio/` VS Code-style portfolio. One long page of the main files (ends at contacto); project files open as their own view; explorer, tabs, breadcrumbs and outline follow the scroll.
-- `apps/castle-site/` single-file 3D castle portfolio (Three.js r128 from cdnjs).
+- Root: VS Code-style portfolio (`index.html`). One long page of the main files (ends at contacto); project files open as their own view; explorer, tabs, breadcrumbs and outline follow the scroll.
 - `cv/` LaTeX CVs (ES, EN).
 - `documentation/` bilingual docs: `generate-docs.js` builds `pdf/DOCUMENTATION_ES.pdf` and `_EN.pdf` (`npm run docs`).
 - `skills/` agent skills. Install with `npm run skills:install` (copies to `.opencode/skill/` and `.claude/skills/`).

@@ -5,7 +5,7 @@ description: Add or edit a project in the IDE portfolio (data/projects.js) with 
 
 # Add a project
 
-1. Open `apps/ide-portfolio/js/data/projects.js`.
+1. Open `js/data/projects.js`.
 2. Append an object to `PROJECTS`: `id` (`p-kebab`), `file` (e.g. `my-app.ts`), `ext` (must exist in `EXTCOL`/`EXTLBL`/`MODE` in `lib/util.js`; add it there if new), `url`, `stack` (array, or `{es:[],en:[]}` if words need translating), and `name`, `tag`, `desc`, `metric` as `{es, en}`.
 3. Small repos go in `MORE` as `{n, nEn?, url, file, colors: [c1, c2], stack: [], es, en}`; `es`/`en` is a fuller 2-3 sentence description (no invented facts). The last gallery card links to this list automatically.
 3a. Also add a `PLAIN['<id>']` entry (same file) with `what`, `problem`, `solution` as `{es, en}`: 1-2 short sentences each, no jargon, so someone with basic knowledge understands what problem it solves.

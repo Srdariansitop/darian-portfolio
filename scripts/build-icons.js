@@ -3,7 +3,7 @@
  * Copies the EXACT VS Code icons (Codicons) into the portfolio.
  *   npm install && npm run icons
  * Reads node_modules/@vscode/codicons/src/icons/*.svg and writes
- * apps/ide-portfolio/js/lib/icons.generated.js (global CODICONS), which js/lib/icons.js uses
+ * js/lib/icons.generated.js (global CODICONS), which js/lib/icons.js uses
  * instead of the hand-drawn fallbacks.
  *
  * Codicons: (c) Microsoft Corporation, icons licensed CC BY 4.0
@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const SRC = path.resolve(__dirname, '..', 'node_modules', '@vscode', 'codicons', 'src', 'icons');
-const OUT = path.resolve(__dirname, '..', 'apps', 'ide-portfolio', 'js', 'lib', 'icons.generated.js');
+const OUT = path.resolve(__dirname, '..', 'js', 'lib', 'icons.generated.js');
 // activity-bar key -> codicon file name (edit here to swap an icon)
 const MAP = { explorer: 'files', search: 'search', scm: 'source-control', run: 'debug-alt', ext: 'extensions', remote: 'remote-explorer', user: 'account', gear: 'settings-gear' };
 
